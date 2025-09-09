@@ -1,4 +1,4 @@
-def sort(width, height, length, mass):
+def sort(width: float, height: float, length: float, mass: float) -> str:
     """
     Sort packages based on their dimensions and mass.
 
@@ -11,6 +11,9 @@ def sort(width, height, length, mass):
     Returns:
         str: Stack destination - "STANDARD", "SPECIAL", or "REJECTED"
     """
+    if any(d <= 0 for d in (width, height, length, mass)):
+        raise ValueError("Dimensions and mass must be greater than 0.")
+
     # Calculate volume
     volume = width * height * length
 
