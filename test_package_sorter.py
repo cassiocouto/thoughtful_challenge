@@ -3,8 +3,9 @@ from package_sorter import sort
 
 
 class TestPackageSorter(unittest.TestCase):
+    """Unit tests for the package sorting function"""
 
-    def test_standard_packages(self):
+    def test_standard_packages(self) -> None:
         """Test packages that are neither heavy nor bulky"""
         # Small and light package
         self.assertEqual(sort(10, 10, 10, 5), "STANDARD")
@@ -18,7 +19,7 @@ class TestPackageSorter(unittest.TestCase):
         # Just under bulky dimension threshold
         self.assertEqual(sort(149, 10, 10, 10), "STANDARD")
 
-    def test_heavy_packages(self):
+    def test_heavy_packages(self) -> None:
         """Test packages that are heavy but not bulky"""
         # Heavy but small
         self.assertEqual(sort(10, 10, 10, 20), "SPECIAL")
@@ -29,7 +30,7 @@ class TestPackageSorter(unittest.TestCase):
         # Very heavy but small
         self.assertEqual(sort(5, 5, 5, 100), "SPECIAL")
 
-    def test_bulky_by_volume_packages(self):
+    def test_bulky_by_volume_packages(self) -> None:
         """Test packages that are bulky due to volume"""
         # Exactly at volume threshold
         self.assertEqual(sort(100, 100, 100, 10), "SPECIAL")
@@ -40,7 +41,7 @@ class TestPackageSorter(unittest.TestCase):
         # Very large volume but light
         self.assertEqual(sort(200, 200, 200, 5), "SPECIAL")
 
-    def test_bulky_by_dimension_packages(self):
+    def test_bulky_by_dimension_packages(self) -> None:
         """Test packages that are bulky due to single dimension"""
         # Exactly at dimension threshold
         self.assertEqual(sort(150, 10, 10, 10), "SPECIAL")
@@ -54,7 +55,7 @@ class TestPackageSorter(unittest.TestCase):
         # Over dimension threshold - length
         self.assertEqual(sort(10, 10, 160, 8), "SPECIAL")
 
-    def test_rejected_packages(self):
+    def test_rejected_packages(self) -> None:
         """Test packages that are both heavy and bulky"""
         # Heavy and bulky by volume
         self.assertEqual(sort(100, 100, 100, 20), "REJECTED")
@@ -68,7 +69,7 @@ class TestPackageSorter(unittest.TestCase):
         # At exact thresholds for both
         self.assertEqual(sort(150, 10, 10, 20), "REJECTED")
 
-    def test_edge_cases(self):
+    def test_edge_cases(self) -> None:
         """Test edge cases and boundary conditions"""
         # Test validation - zero and negative values should raise ValueError
         with self.assertRaises(ValueError):
