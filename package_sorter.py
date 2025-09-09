@@ -1,6 +1,3 @@
-from functools import partial
-
-
 def sort(width, height, length, mass):
     """
     Sort packages based on their dimensions and mass.
