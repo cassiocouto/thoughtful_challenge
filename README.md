@@ -59,6 +59,13 @@ Run the comprehensive test suite:
 python test_package_sorter.py
 ```
 
+or simply 
+
+```bash
+pytest
+```
+
+
 ### Test Coverage
 
 The test suite includes:
